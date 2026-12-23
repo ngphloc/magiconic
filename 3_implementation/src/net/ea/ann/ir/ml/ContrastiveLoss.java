@@ -19,8 +19,10 @@ import net.ea.ann.ir.Corpus.RecordCorpus;
 import net.ea.ann.ir.Feature.MatrixFeature;
 import net.ea.ann.ir.MLAbstract.RasterMatrixMLGeneral;
 import net.ea.ann.ir.Record.RasterRecord;
+import net.ea.ann.mane.Error;
 import net.ea.ann.mane.beans.VGG;
 import net.ea.ann.mane.beans.VGGExt;
+import net.ea.ann.raster.Raster;
 import net.ea.ann.raster.RasterAbstract;
 import net.ea.ann.raster.Size;
 
@@ -220,6 +222,12 @@ class ContrastiveLossCore extends VGGExt {
 	 * @param neuronChannel neuron channel.
 	 */
 	public ContrastiveLossCore(int neuronChannel) {this(neuronChannel, null, null, null);}
+
+
+	@Override
+	protected Error[] learnRaster(Iterable<Raster> sample, double learningRate) {
+		return super.learnRaster(sample, learningRate);
+	}
 
 
 }

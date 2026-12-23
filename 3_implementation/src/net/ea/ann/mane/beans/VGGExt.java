@@ -1031,7 +1031,7 @@ public class VGGExt extends VGG {
 	 * @param learningRate learning rate.
 	 * @return backward error.
 	 */
-	Error[] learnRaster(Iterable<Raster> sample, double learningRate) {
+	protected Error[] learnRaster(Iterable<Raster> sample, double learningRate) {
 		Error[] outputErrors = null;
 		if (trainers.size() == 0) {
 			List<Error> outputErrorList = Util.newList(0);

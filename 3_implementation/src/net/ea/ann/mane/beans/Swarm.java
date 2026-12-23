@@ -384,7 +384,7 @@ public class Swarm extends VGGExt {
 	
 	
 	@Override
-	Error[] learnRaster(Iterable<Raster> sample, double learningRate) {
+	protected Error[] learnRaster(Iterable<Raster> sample, double learningRate) {
 		if (paramGetParticlesCount() > 1) {
 			return learn0(sample, learningRate, (Particle particle) -> {
 				return particle.learnRaster(sample, learningRate);

@@ -82,12 +82,6 @@ public class ProxyNCA extends ProxyNCACore {
 	public ProxyNCA(int neuronChannel) {this(neuronChannel, null, null, null);}
 
 
-	@Override
-	Error[] learnRaster(Iterable<Raster> sample, double learningRate) {
-		return super.learnRaster(sample, learningRate);
-	}
-
-
 }
 
 
@@ -1720,7 +1714,7 @@ class ProxyNCACore extends VGGExt {
 
 	
 	@Override
-	Error[] learnRaster(Iterable<Raster> sample, double learningRate) {
+	protected Error[] learnRaster(Iterable<Raster> sample, double learningRate) {
 		if (this.proxyGroupList == null) return super.learnRaster(sample, learningRate);
 		
 		List<Error> outputErrorList = Util.newList(0);
